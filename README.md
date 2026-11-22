@@ -14,6 +14,16 @@ npm run dev
 
 Configura `VITE_TURNERO_API_URL` en `.env.local` con la URL base de Turnero.
 
+## Docker
+
+Con Docker Compose instalado, ejecuta desde la raíz del proyecto:
+
+```powershell
+docker compose --env-file .env.local up --build -d
+```
+
+La aplicación queda disponible en `http://localhost:8080`. `VITE_TURNERO_API_URL` se incorpora en el build, por lo que si cambia debes volver a ejecutar el comando con `--build`. Esta URL es pública y debe ser accesible desde el navegador del usuario; no incluyas secretos en ella. Configura también en el backend `PublicTurnClient:AllowedOrigins` para permitir `http://localhost:8080`.
+
 ## Contrato de API esperado
 
 La aplicación espera que el backend exponga:

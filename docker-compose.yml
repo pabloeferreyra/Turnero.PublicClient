@@ -2,8 +2,10 @@ services:
   turnero-public-client:
     build:
       context: .
-      args:
-        VITE_TURNERO_API_URL: ${VITE_TURNERO_API_URL:-http://localhost:5001}
+      args: {}
+    environment:
+      TURNERO_API_URL: ${TURNERO_API_URL:-https://host.docker.internal:44334}
+      TURNERO_ALLOW_INSECURE_TLS: ${TURNERO_ALLOW_INSECURE_TLS:-false}
     ports:
-      - "8080:80"
+      - "8080:8080"
     restart: unless-stopped

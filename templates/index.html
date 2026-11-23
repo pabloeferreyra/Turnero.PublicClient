@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f6f4" />
+    <meta name="description" content="Solicitá un turno médico de forma simple y segura." />
+    <title>Solicitar turno | Turnero</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="brand">
+        <a class="brand-mark" href="/" aria-label="Turnero, inicio">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4Z" fill="currentColor" /></svg>
+          </span>
+          <span>Consultorios Calchaqui</span>
+        </a>
+        <span class="secure-note"><span aria-hidden="true"></span> Turnos online</span>
+      </header>
+
+      <section class="booking-layout" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">ATENCIÓN MÉDICA</p>
+          <h1 id="page-title">Tu próximo turno,<br /><span>más cerca.</span></h1>
+          <p class="intro-copy">Completa tus datos y elegí el profesional, el día y el horario que mejor te quede.</p>
+          <div class="help-card">
+            <span class="help-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <p>Tu solicitud se confirma al finalizar. Si un horario deja de estar disponible, podrás elegir otro.</p>
+          </div>
+          <div class="appointment-visual" aria-hidden="true">
+            <svg viewBox="0 0 280 172" fill="none"><path d="M35 26.5h169a13 13 0 0 1 13 13v106a13 13 0 0 1-13 13H35a13 13 0 0 1-13-13v-106a13 13 0 0 1 13-13Z" stroke="currentColor" stroke-width="2" /><path d="M22 58h195M68 18v17M171 18v17" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="158" cy="108" r="13" fill="currentColor" /><path d="M155 108h6m-3-3v6" stroke="#16433E" stroke-width="2" stroke-linecap="round" /></svg>
+          </div>
+        </div>
+
+        <section class="form-card" aria-labelledby="request-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow" id="card-eyebrow">NUEVA SOLICITUD</p>
+              <h2 id="request-title">Solicitar un turno</h2>
+            </div>
+          </div>
+
+          <div id="page-alert" class="alert alert-error" role="alert" hidden></div>
+          <div id="form-alert" class="alert alert-error" role="alert" aria-live="polite" hidden></div>
+
+          <section id="confirmation" class="confirmation" role="status" aria-live="polite" hidden>
+            <span class="confirmation-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m6 12 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <h3 id="confirmation-heading" tabindex="-1">Tu turno fue solicitado</h3>
+            <p class="confirmation-copy">Guardamos tu solicitud. Conserva estos datos para tu visita.</p>
+            <dl class="confirmation-details">
+              <div><dt>Profesional</dt><dd id="confirmation-medic"></dd></div>
+              <div><dt>Fecha</dt><dd id="confirmation-date"></dd></div>
+              <div><dt>Horario</dt><dd id="confirmation-time"></dd></div>
+            </dl>
+            <button id="another-request" class="secondary-button" type="button">Solicitar otro turno</button>
+          </section>
+
+          <form id="turn-form" aria-busy="false" novalidate>
+            <fieldset class="form-section" id="personal-fields">
+              <legend>Datos personales</legend>
+              <div class="field-grid">
+                <label class="field field-wide" for="name">
+                  <span>Nombre y apellido <b aria-hidden="true">*</b></span>
+                  <input id="name" name="name" autocomplete="name" maxlength="150" placeholder="Como figura en tu documento" required />
+                </label>
+                <label class="field" for="dni">
+                  <span>DNI <b aria-hidden="true">*</b></span>
+                  <input id="dni" name="dni" inputmode="numeric" autocomplete="off" pattern="[0-9]{6,10}" title="Ingresá entre 6 y 10 números" placeholder="Ej. 30123456" required />
+                </label>
+                <label class="field" for="phone">
+                  <span>Teléfono <b aria-hidden="true">*</b></span>
+                  <input id="phone" name="phone" inputmode="tel" autocomplete="tel" pattern="[0-9]{8,15}" title="Ingresá entre 8 y 15 números" placeholder="Ej. 3412345678" required />
+                </label>
+                <label class="field" for="socialWork">
+                  <span>Obra social <small>Opcional</small></span>
+                  <input id="socialWork" name="socialWork" maxlength="100" placeholder="Nombre de la obra social" />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section appointment-section" id="appointment-fields">
+              <legend>Elegí tu turno</legend>
+              <div class="field-grid">
+                <label class="field field-wide" for="medicId">
+                  <span>Profesional <b aria-hidden="true">*</b></span>
+                  <select id="medicId" name="medicId" required>
+                    <option value="" disabled selected>Cargando profesionales...</option>
+                  </select>
+                </label>
+                <label class="field" for="date">
+                  <span>Fecha <b aria-hidden="true">*</b></span>
+                  <input id="date" name="date" type="date" required />
+                </label>
+                <fieldset class="time-field field-wide">
+                  <legend>Horario <b aria-hidden="true">*</b></legend>
+                  <p id="time-message" class="time-message">Primero elige profesional y fecha</p>
+                  <div id="time-grid" class="time-grid" hidden></div>
+                </fieldset>
+                <label class="field field-wide" for="reason">
+                  <span>Motivo de consulta <small>Opcional</small></span>
+                  <textarea id="reason" name="reason" maxlength="500" rows="3" placeholder="Contanos brevemente el motivo"></textarea>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-footer">
+              <p><b aria-hidden="true">*</b> Campos obligatorios</p>
+              <button id="submit-button" class="submit-button" type="submit" disabled>
+                <span>Solicitar turno</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+          </form>
+          <p id="privacy-note" class="privacy-note">Al enviar, autorizas el uso de estos datos para gestionar tu solicitud de turno.</p>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>Rincon Software</span>
+        <span>¿Necesitas ayuda? Contacta al centro médico.</span>
+      </footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

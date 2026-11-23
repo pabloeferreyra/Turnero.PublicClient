@@ -1,15 +1,15 @@
-FROM node:20-alpine AS build
+FROM golang:1.24-alpine AS build
 WORKDIR /app
+COPY go.mod ./
+COPY main.go ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o turnero-public .
 
-COPY package*.json ./
-RUN npm ci
-
-COPY . .
-ARG VITE_TURNERO_API_URL=http://localhost:5001
-ENV VITE_TURNERO_API_URL=$VITE_TURNERO_API_URL
-RUN npm run build
-
-FROM nginx:alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80
+FROM alpine:3.22
+RUN apk add --no-cache ca-certificates
+WORKDIR /app
+COPY --from=build /app/turnero-public .
+COPY templates ./templates
+COPY static ./static
+ENV PORT=8080
+EXPOSE 8080
+CMD ["./turnero-public"]

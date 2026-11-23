@@ -1,18 +1,18 @@
 # Turnero Public Client
 
-Frontend público independiente para solicitar turnos, construido con Vue 3 y Vite.
+Frontend público independiente para solicitar turnos, construido con Go.
 
 ## Desarrollo
 
-Requiere Node.js 18 o posterior.
+Requiere Go 1.24 o posterior.
 
 ```powershell
 Copy-Item .env.example .env.local
-npm install
-npm run dev
+$env:TURNERO_API_URL = "https://localhost:44334"
+go run .
 ```
 
-Configura `VITE_TURNERO_API_URL` en `.env.local` con la URL base de Turnero.
+Configura `TURNERO_API_URL` en `.env.local` con la URL base de Turnero.
 
 ## Docker
 
@@ -22,7 +22,7 @@ Con Docker Compose instalado, ejecuta desde la raíz del proyecto:
 docker compose --env-file .env.local up --build -d
 ```
 
-La aplicación queda disponible en `http://localhost:8080`. `VITE_TURNERO_API_URL` se incorpora en el build, por lo que si cambia debes volver a ejecutar el comando con `--build`. Esta URL es pública y debe ser accesible desde el navegador del usuario; no incluyas secretos en ella. Configura también en el backend `PublicTurnClient:AllowedOrigins` para permitir `http://localhost:8080`.
+La aplicación queda disponible en `http://localhost:8080`. El servidor Go usa `TURNERO_API_URL` como proxy interno, así el navegador no necesita acceso directo ni configuración CORS para esta app pública.
 
 ## Contrato de API esperado
 

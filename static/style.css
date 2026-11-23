@@ -22,6 +22,11 @@
   box-sizing: border-box;
 }
 
+.confirmation[hidden],
+.time-grid[hidden] {
+  display: none;
+}
+
 body {
   min-width: 320px;
   min-height: 100dvh;

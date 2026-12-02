@@ -1,39 +1,117 @@
+/* ============================================================
+   Turnero — Public Client
+   Identidad visual compartida con Turnero (site.theme.css).
+   Secciones:
+   1. Design tokens        8. Horarios
+   2. Reset y base         9. Botones
+   3. Tipografía          10. Mensajes y estados
+   4. Layout              11. Confirmación
+   5. Encabezado          12. Responsive
+   6. Formulario          13. Accesibilidad
+   7. Campos y controles
+   ============================================================ */
+
+/* ============================================================
+   1. Design tokens — valores oficiales de Turnero
+   ============================================================ */
 :root {
-  font-family: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: #183b3c;
-  background: #f2f6f4;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  font-weight: 400;
-  font-size: 16px;
-  --ink: #183b3c;
-  --petrol: #164b48;
-  --deep-petrol: #103c3b;
-  --mint: #e5f0e9;
-  --paper: #fff;
-  --canvas: #f2f6f4;
-  --muted: #6b817d;
-  --line: #dce7e2;
-  --lime: #d6e8a8;
+  color-scheme: light;
+
+  --app-color-navy: #10243d;
+  --app-color-primary: #1d65d8;
+  --app-color-primary-strong: #14509f;
+  --app-color-primary-hover: #1a58be;
+  --app-color-accent: #08796f;
+
+  --app-bg: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-surface-muted: #eef3fa;
+  --app-nav-bg: #10243d;
+  --app-nav-text: #ffffff;
+  --app-nav-text-muted: #c6d2e2;
+
+  --app-text: #172b43;
+  --app-text-muted: #5b6b80;
+  --app-text-disabled: #8996a8;
+  --app-primary-text: #1d65d8;
+
+  --app-border: #e2e8f0;
+  --app-border-strong: #c9d5e4;
+
+  --app-success: #0f7b5f;
+  --app-success-soft: #e4f4ef;
+  --app-success-text: #0b5a46;
+  --app-warning: #8a5a00;
+  --app-warning-soft: #fcf2dc;
+  --app-warning-text: #6f4900;
+  --app-danger: #b42318;
+  --app-danger-soft: #fcecea;
+  --app-danger-text: #8f1d14;
+  --app-info: #1d65d8;
+  --app-info-soft: #e9f1fd;
+  --app-info-text: #14509f;
+
+  --app-focus: #1d65d8;
+  --app-focus-ring: rgba(29, 101, 216, 0.26);
+  --app-focus-width: 3px;
+
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+  --app-radius-card: 20px;
+  --app-radius-btn: 10px;
+  --app-radius-pill: 999px;
+
+  --app-shadow-xs: 0 1px 2px rgba(16, 36, 61, 0.06);
+  --app-shadow-card: 0 4px 16px rgba(16, 36, 61, 0.06);
+  --app-shadow-raised: 0 12px 40px rgba(16, 36, 61, 0.08);
+  --app-shadow-pop: 0 12px 32px rgba(16, 36, 61, 0.14);
+
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 12px;
+  --app-space-4: 16px;
+  --app-space-5: 24px;
+  --app-space-6: 32px;
+
+  --app-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --app-line-height: 1.55;
+  --app-transition: 0.18s ease-in-out;
 }
 
-* {
+/* ============================================================
+   2. Reset y estilos base
+   ============================================================ */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-.confirmation[hidden],
-.time-grid[hidden] {
-  display: none;
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-width: 320px;
   min-height: 100dvh;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 87% 2%, rgba(216, 233, 223, 0.62), transparent 34rem),
-    var(--canvas);
+  display: flex;
+  flex-direction: column;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--app-font-sans);
+  font-size: 1rem;
+  line-height: var(--app-line-height);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
@@ -41,6 +119,7 @@ input,
 select,
 textarea {
   font: inherit;
+  color: inherit;
 }
 
 button,
@@ -51,347 +130,515 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-.page-shell {
-  width: min(1240px, calc(100% - 72px));
-  margin-inline: auto;
+img,
+svg {
+  max-width: 100%;
 }
 
-.brand {
-  min-height: 82px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(195, 213, 205, 0.85);
+::selection {
+  background: color-mix(in srgb, var(--app-color-primary) 22%, transparent);
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 22px;
-  font-weight: 750;
-  letter-spacing: -1.2px;
-}
-
-.brand-icon {
-  width: 34px;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 11px 11px 11px 4px;
-  background: var(--petrol);
-  color: #fff;
-}
-
-.brand-icon svg {
-  width: 20px;
-}
-
-.secure-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #536f69;
-  font-size: 13px;
-  font-weight: 550;
-}
-
-.secure-note span {
-  width: 8px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #70a887;
-  box-shadow: 0 0 0 4px #dcebe1;
-}
-
-.booking-layout {
-  display: grid;
-  grid-template-columns: minmax(290px, 0.77fr) minmax(0, 1.32fr);
-  gap: clamp(24px, 4vw, 54px);
-  align-items: stretch;
-  padding-block: 48px 56px;
-}
-
-.intro {
-  position: relative;
-  align-self: start;
-  min-height: 650px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: clamp(32px, 4vw, 48px);
-  border-radius: 5px 24px 24px 24px;
-  background: var(--deep-petrol);
-  color: #f6fbf7;
-}
-
-.intro::after {
-  position: absolute;
-  inset: auto -72px -130px auto;
-  width: 310px;
-  aspect-ratio: 1;
-  border: 1px solid rgba(200, 225, 210, 0.12);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-
-.eyebrow {
-  margin: 0 0 18px;
-  color: #4a8f7a;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 1.35px;
-}
-
-.intro .eyebrow {
-  color: #b7d5c6;
+/* ============================================================
+   3. Tipografía
+   ============================================================ */
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
 }
 
 h1,
 h2,
-p {
-  margin-block-start: 0;
-}
-
-h1,
-h2 {
-  font-family: inherit;
-}
-
-h1 {
-  max-width: 430px;
-  margin-block-end: 20px;
-  color: #f8fbf8;
-  font-size: clamp(40px, 4.2vw, 58px);
-  font-weight: 650;
-  line-height: 1.04;
-  letter-spacing: -2.9px;
+h3 {
+  color: var(--app-text);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
-h1 span {
-  color: var(--lime);
+h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+}
+
+h3 {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
+.eyebrow {
+  margin-bottom: var(--app-space-2);
+  color: var(--app-primary-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.required {
+  color: var(--app-danger);
+  font-weight: 700;
+}
+
+.optional {
+  margin-left: var(--app-space-1);
+  color: var(--app-text-disabled);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   4. Layout
+   ============================================================ */
+.page {
+  width: 100%;
+  max-width: 1160px;
+  flex: 1;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 1.5rem);
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  align-items: start;
+}
+
+/* ============================================================
+   5. Encabezado
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-start: -3rem;
+  z-index: 1100;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-weight: 600;
+  box-shadow: var(--app-shadow-pop);
+  text-decoration: none;
+  transition: inset-block-start var(--app-transition);
+}
+
+.skip-link:focus {
+  inset-block-start: 0.75rem;
+  color: var(--app-text);
+}
+
+.app-topbar {
+  background: var(--app-nav-bg);
+  color: var(--app-nav-text);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--app-shadow-xs);
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-2) var(--app-space-4);
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 0.65rem clamp(1rem, 3vw, 1.5rem);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--app-nav-text);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--app-nav-text);
+}
+
+.brand-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: var(--app-radius-sm);
+  background: #ffffff;
+  color: var(--app-color-primary);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.brand-logo svg {
+  width: 21px;
+  height: 21px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-byline {
+  margin-top: 0.1rem;
+  color: var(--app-nav-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.topbar-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--app-nav-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.topbar-note svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ── Panel de marca ───────────────────────────────────────── */
+.intro {
+  position: sticky;
+  top: 1.5rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--app-radius-card);
+  background:
+    radial-gradient(120% 90% at 85% 6%, rgba(29, 101, 216, 0.38), transparent 62%),
+    linear-gradient(160deg, #142d4f 0%, #10243d 55%, #0b1b2e 100%);
+  color: #ffffff;
+  box-shadow: var(--app-shadow-card);
+}
+
+.intro .eyebrow {
+  margin-bottom: var(--app-space-3);
+  color: #9fc0ec;
+}
+
+.intro h1 {
+  margin-bottom: var(--app-space-3);
+  max-width: 15ch;
+  color: #ffffff;
+}
+
+.intro h1 span {
+  color: #9fc0ec;
 }
 
 .intro-copy {
-  max-width: 330px;
-  margin-block-end: 27px;
-  color: #c4d7cf;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.help-card {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  max-width: 355px;
-  padding: 14px 15px;
-  border: 1px solid rgba(215, 235, 222, 0.18);
-  border-radius: 3px 13px 13px 13px;
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.help-card p {
-  margin: 0;
-  color: #e0ebe5;
-  font-size: 12px;
+  max-width: 30ch;
+  margin-bottom: var(--app-space-5);
+  color: #b9cbe3;
+  font-size: 0.9375rem;
   line-height: 1.65;
 }
 
-.help-icon {
-  width: 22px;
-  aspect-ratio: 1;
-  flex: 0 0 22px;
+.trust-list {
   display: grid;
+  gap: var(--app-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trust-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding-top: var(--app-space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.trust-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.trust-icon {
+  display: inline-grid;
   place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
   border-radius: 50%;
-  background: #d6e8a8;
-  color: var(--deep-petrol);
+  background: rgba(29, 101, 216, 0.32);
+  color: #ffffff;
 }
 
-.help-icon svg {
-  width: 14px;
+.trust-icon svg {
+  width: 17px;
+  height: 17px;
 }
 
-.appointment-visual {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 290px);
-  margin: auto auto 0;
-  padding-top: 32px;
-  color: #779d8e;
-}
-
-.appointment-visual svg {
+.trust-list strong {
   display: block;
-  width: 100%;
-  height: auto;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
+.trust-list span span {
+  color: #b9cbe3;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* ── Tarjeta del formulario ───────────────────────────────── */
 .form-card {
   min-width: 0;
-  padding: clamp(26px, 3.2vw, 42px);
-  border: 1px solid #e1e9e5;
-  border-radius: 4px 24px 24px 24px;
-  background: var(--paper);
-  box-shadow: 0 15px 44px rgba(27, 62, 52, 0.055);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-card);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .card-heading {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-block-end: 31px;
-  padding-block-end: 23px;
-  border-bottom: 1px solid #e8eeea;
+  gap: var(--app-space-2) var(--app-space-4);
+  margin-bottom: var(--app-space-5);
+  padding-bottom: var(--app-space-4);
+  border-bottom: 1px solid var(--app-border);
 }
 
 .card-heading .eyebrow {
-  margin-block-end: 8px;
-  color: #518576;
-  font-size: 10px;
+  margin-bottom: var(--app-space-1);
 }
 
-h2 {
-  margin-block-end: 0;
-  color: var(--ink);
-  font-size: clamp(25px, 2.2vw, 29px);
-  font-weight: 680;
-  letter-spacing: -0.9px;
-  text-wrap: balance;
+.card-subtitle {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+  margin-bottom: 0.15rem;
+  color: var(--app-text-muted);
+  font-size: 0.875rem;
+  text-align: right;
 }
 
-.form-section {
+/* ============================================================
+   6. Formulario
+   ============================================================ */
+.form-step {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.form-section legend {
-  width: 100%;
-  margin-block-end: 17px;
-  color: #244b47;
-  font-size: 14px;
-  font-weight: 700;
+.form-step + .form-step {
+  margin-top: var(--app-space-5);
+  padding-top: var(--app-space-5);
+  border-top: 1px solid var(--app-border);
 }
 
-.appointment-section {
-  margin-block-start: 29px;
-  padding-block-start: 25px;
-  border-top: 1px solid #e8eeea;
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-bottom: var(--app-space-3);
+  padding: 0;
+  color: var(--app-text);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--app-info-soft);
+  color: var(--app-primary-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px 14px;
+  gap: var(--app-space-4) var(--app-space-3);
 }
 
+/* ============================================================
+   7. Campos y controles
+   ============================================================ */
 .field {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  color: #395954;
-  font-size: 14px;
-  font-weight: 650;
 }
 
 .field-wide {
   grid-column: 1 / -1;
 }
 
-.field b,
-.form-footer b {
-  color: #b45149;
-  font-weight: 750;
-}
-
-.field small {
-  margin-inline-start: 4px;
-  color: #82938d;
-  font-size: 11px;
-  font-weight: 450;
+.field > label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--app-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 50px;
-  padding: 12px 13px;
-  border: 1px solid #bfd0c9;
-  border-radius: 7px;
-  background: #fcfdfc;
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 400;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  min-height: 46px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-sm);
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  font-size: 1rem;
+  transition: border-color var(--app-transition), box-shadow var(--app-transition);
 }
 
 .field textarea {
-  min-height: 88px;
+  min-height: 96px;
   resize: vertical;
+  line-height: 1.5;
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #82938d;
+  color: var(--app-text-disabled);
   opacity: 1;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: color-mix(in srgb, var(--app-color-primary) 40%, var(--app-border-strong));
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--app-color-primary);
+  box-shadow: 0 0 0 0.2rem var(--app-focus-ring);
 }
 
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  outline: 3px solid #5b9984;
+  outline: var(--app-focus-width) solid var(--app-focus);
   outline-offset: 2px;
-  border-color: var(--petrol);
-  background: #fff;
+  box-shadow: none;
 }
 
 .field select:disabled {
-  background: #f3f6f4;
-  color: #71837d;
+  background-color: var(--app-surface-muted);
+  color: var(--app-text-disabled);
   cursor: not-allowed;
 }
 
-.time-field {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--app-danger);
 }
 
-.form-section .time-field legend {
-  margin-block-end: 8px;
-  color: #395954;
-  font-size: 14px;
-  font-weight: 650;
+.field input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--app-danger) 22%, transparent);
 }
 
-.time-field legend b {
-  color: #b45149;
+.select-wrap {
+  position: relative;
+  display: flex;
 }
 
+.select-wrap select {
+  appearance: none;
+  padding-right: 2.6rem;
+  cursor: pointer;
+}
+
+.select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--app-text-muted);
+  pointer-events: none;
+}
+
+.field-hint {
+  margin: 0.4rem 0 0;
+  color: var(--app-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--app-danger-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   8. Selección de horarios
+   ============================================================ */
 .time-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
-  color: #536f69;
-  font-size: 14px;
-  line-height: 1.5;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-muted);
+  color: var(--app-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.time-message.is-empty {
+  border-color: color-mix(in srgb, var(--app-warning) 30%, var(--app-border));
+  background: var(--app-warning-soft);
+  color: var(--app-warning-text);
 }
 
 .time-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  gap: var(--app-space-2);
 }
 
 .time-option {
@@ -412,351 +659,537 @@ h2 {
 }
 
 .time-option span {
-  min-height: 48px;
+  position: relative;
   display: grid;
   place-items: center;
-  padding: 8px 2px;
-  border: 1px solid #bfd0c9;
-  border-radius: 7px;
-  background: #fcfdfc;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 650;
+  min-height: 48px;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-btn);
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--app-transition), background-color var(--app-transition),
+    border-color var(--app-transition), box-shadow var(--app-transition);
+}
+
+.time-option:hover span {
+  border-color: var(--app-color-primary);
+  background: var(--app-info-soft);
+  color: var(--app-primary-text);
 }
 
 .time-option input:checked + span {
-  border: 2px solid var(--petrol);
-  background: var(--mint);
+  border-color: var(--app-color-primary);
+  background: var(--app-color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: var(--app-shadow-xs);
+}
+
+.time-option input:checked + span::after {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  content: "✓";
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .time-option input:focus-visible + span {
-  outline: 3px solid #5b9984;
+  outline: var(--app-focus-width) solid var(--app-focus);
   outline-offset: 2px;
+}
+
+.time-option input:disabled + span {
+  border-color: var(--app-border);
+  background: var(--app-surface-muted);
+  color: var(--app-text-disabled);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* ============================================================
+   9. Botones
+   ============================================================ */
+.submit-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--app-radius-btn);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--app-transition), background-color var(--app-transition),
+    border-color var(--app-transition), box-shadow var(--app-transition),
+    transform var(--app-transition);
+}
+
+.submit-button {
+  min-height: 50px;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--app-color-primary);
+  background: var(--app-color-primary);
+  color: #ffffff;
+  box-shadow: var(--app-shadow-xs);
+}
+
+.submit-button:hover:not(:disabled) {
+  background: var(--app-color-primary-hover);
+  border-color: var(--app-color-primary-hover);
+}
+
+.submit-button:active:not(:disabled) {
+  background: var(--app-color-primary-strong);
+  border-color: var(--app-color-primary-strong);
+}
+
+.submit-button:focus-visible {
+  outline: var(--app-focus-width) solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.submit-button:disabled {
+  border-color: var(--app-border);
+  background: var(--app-surface-muted);
+  color: var(--app-text-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.submit-button .button-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--app-transition);
+}
+
+.submit-button:hover:not(:disabled) .button-arrow {
+  transform: translateX(2px);
+}
+
+.submit-button .spinner {
+  display: none;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.submit-button.is-loading {
+  border-color: var(--app-color-primary-strong);
+  background: var(--app-color-primary-strong);
+  color: #ffffff;
+  cursor: progress;
+}
+
+.submit-button.is-loading .spinner {
+  display: block;
+}
+
+.submit-button.is-loading .button-arrow {
+  display: none;
+}
+
+.secondary-button {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-surface);
+  color: var(--app-primary-text);
+}
+
+.secondary-button:hover {
+  background: var(--app-surface-muted);
+  border-color: var(--app-color-primary);
+}
+
+.secondary-button:focus-visible {
+  outline: var(--app-focus-width) solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Pie del formulario ───────────────────────────────────── */
+.confirm-step {
+  margin-top: var(--app-space-5);
+  padding-top: var(--app-space-5);
+  border-top: 1px solid var(--app-border);
+}
+
+.selection-summary {
+  display: grid;
+  gap: 0;
+  margin: 0 0 var(--app-space-4);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-muted);
+}
+
+.selection-summary div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--app-space-3);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+.selection-summary div + div {
+  border-top: 1px solid var(--app-border);
+}
+
+.selection-summary dt {
+  color: var(--app-text-muted);
+}
+
+.selection-summary dd {
+  margin: 0;
+  color: var(--app-text);
+  font-weight: 600;
+  text-transform: capitalize;
 }
 
 .form-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-block-start: 26px;
+  gap: var(--app-space-3);
 }
 
-.form-footer p {
+.required-note {
   margin: 0;
-  color: #71837d;
-  font-size: 11px;
-}
-
-.submit-button {
-  min-height: 52px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding-inline: 21px;
-  border: 0;
-  border-radius: 5px 12px 12px 12px;
-  background: var(--petrol);
-  color: #fff;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  transition: background-color 150ms ease, transform 150ms ease;
-}
-
-.submit-button svg {
-  width: 18px;
-}
-
-.submit-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: #205e57;
-}
-
-.submit-button:focus-visible,
-.text-button:focus-visible,
-.brand-mark:focus-visible,
-.secondary-button:focus-visible {
-  outline: 3px solid #57917e;
-  outline-offset: 4px;
-}
-
-.submit-button:disabled {
-  background: #708b82;
-  cursor: not-allowed;
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
 }
 
 .privacy-note {
-  margin: 20px 0 0;
-  padding-top: 15px;
-  border-top: 1px solid #e8eeea;
-  color: #71837d;
-  font-size: 12px;
-  line-height: 1.6;
+  margin: var(--app-space-4) 0 0;
+  padding-top: var(--app-space-3);
+  border-top: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
 }
 
+/* ============================================================
+   10. Mensajes y estados
+   ============================================================ */
 .alert {
-  margin-block-end: 18px;
-  padding: 12px 14px;
-  border: 1px solid;
-  border-radius: 7px;
-  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: var(--app-space-4);
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
-.alert-error {
-  border-color: #e9c3be;
-  background: #fff6f4;
-  color: #873a33;
+.alert-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
+.alert-text {
+  min-width: 0;
+}
+
+.alert-danger {
+  border-color: color-mix(in srgb, var(--app-danger) 25%, var(--app-border));
+  background: var(--app-danger-soft);
+  color: var(--app-danger-text);
+}
+
+.alert-warning {
+  border-color: color-mix(in srgb, var(--app-warning) 30%, var(--app-border));
+  background: var(--app-warning-soft);
+  color: var(--app-warning-text);
+}
+
+.alert-success {
+  border-color: color-mix(in srgb, var(--app-success) 25%, var(--app-border));
+  background: var(--app-success-soft);
+  color: var(--app-success-text);
+}
+
+.alert-info {
+  border-color: color-mix(in srgb, var(--app-info) 25%, var(--app-border));
+  background: var(--app-info-soft);
+  color: var(--app-info-text);
+}
+
+/* ============================================================
+   11. Confirmación
+   ============================================================ */
 .confirmation {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(20px, 4vw, 42px) 0 12px;
+  padding: var(--app-space-4) 0 var(--app-space-2);
   text-align: center;
 }
 
 .confirmation-mark {
-  width: 56px;
-  aspect-ratio: 1;
   display: grid;
   place-items: center;
-  margin-block-end: 18px;
+  width: 58px;
+  height: 58px;
+  margin-bottom: var(--app-space-4);
   border-radius: 50%;
-  background: var(--lime);
-  color: var(--deep-petrol);
+  background: var(--app-success-soft);
+  color: var(--app-success);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--app-success-soft) 55%, transparent);
 }
 
 .confirmation-mark svg {
   width: 28px;
+  height: 28px;
 }
 
 .confirmation h3 {
   margin: 0;
-  color: var(--ink);
-  font-size: clamp(23px, 2.4vw, 29px);
-  letter-spacing: -0.7px;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
   outline: 0;
 }
 
 .confirmation-copy {
   max-width: 38ch;
-  margin: 9px auto 24px;
-  color: #617a74;
-  font-size: 15px;
+  margin: 0.5rem auto var(--app-space-5);
+  color: var(--app-text-muted);
+  font-size: 0.9375rem;
   line-height: 1.6;
-  text-wrap: pretty;
 }
 
 .confirmation-details {
   width: 100%;
-  margin: 0 0 24px;
-  border-block: 1px solid #dfe9e4;
+  margin: 0 0 var(--app-space-4);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  text-align: left;
 }
 
 .confirmation-details div {
   display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 16px;
-  padding: 14px 0;
-  text-align: left;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--app-space-3);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.875rem;
 }
 
 .confirmation-details div + div {
-  border-top: 1px solid #edf2ef;
+  border-top: 1px solid var(--app-border);
 }
 
 .confirmation-details dt {
-  color: #6a7f79;
-  font-size: 13px;
+  color: var(--app-text-muted);
 }
 
 .confirmation-details dd {
   margin: 0;
-  color: var(--ink);
-  font-weight: 700;
+  color: var(--app-text);
+  font-weight: 600;
   text-transform: capitalize;
 }
 
-.secondary-button {
-  min-height: 48px;
-  padding: 10px 18px;
-  border: 1px solid #b8ccc4;
-  border-radius: 6px 12px 12px 12px;
-  background: #fff;
-  color: var(--petrol);
-  cursor: pointer;
-  font-weight: 700;
+.confirmation-note {
+  max-width: 34ch;
+  margin: 0 0 var(--app-space-4);
+  color: var(--app-text-muted);
+  font-size: 0.8125rem;
 }
 
-.text-button {
-  min-height: 44px;
-  margin-inline-start: 8px;
-  padding: 2px 4px;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.page-footer {
-  min-height: 58px;
+/* ============================================================
+   12. Pie de página
+   ============================================================ */
+.app-footer {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  border-top: 1px solid rgba(195, 213, 205, 0.85);
-  color: #71837d;
-  font-size: 12px;
+  gap: var(--app-space-1) var(--app-space-4);
+  padding: var(--app-space-4) clamp(1rem, 3vw, 1.5rem);
+  border-top: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
 }
 
-.page-footer span:first-child {
-  color: #345b53;
+.app-footer strong {
+  color: var(--app-text);
   font-weight: 700;
 }
 
-@media (max-width: 900px) {
-  .page-shell {
-    width: min(720px, calc(100% - 40px));
-  }
-
+/* ============================================================
+   13. Responsive
+   ============================================================ */
+@media (max-width: 980px) {
   .booking-layout {
     grid-template-columns: 1fr;
-    gap: 22px;
-    padding-block: 30px 38px;
   }
 
   .intro {
-    min-height: 0;
-    padding: 28px 31px;
+    position: static;
+    padding: var(--app-space-5);
+  }
+
+  .intro h1 {
+    max-width: 24ch;
+    font-size: clamp(1.6rem, 4.4vw, 2rem);
   }
 
   .intro-copy {
-    margin-block-end: 20px;
+    max-width: 42ch;
+    margin-bottom: 0;
   }
 
-  .appointment-visual {
-    position: absolute;
-    right: 24px;
-    bottom: 10px;
-    width: 210px;
-    opacity: 0.38;
-  }
-
-  .help-card {
-    max-width: 355px;
-  }
-}
-
-@media (max-width: 560px) {
-  .page-shell {
-    width: calc(100% - 28px);
-  }
-
-  .brand {
-    min-height: 70px;
-  }
-
-  .brand-mark {
-    font-size: 20px;
-  }
-
-  .secure-note {
-    font-size: 12px;
-  }
-
-  .booking-layout {
-    gap: 14px;
-    padding-block: 16px 27px;
-  }
-
-  .intro {
-    padding: 22px;
-    border-radius: 4px 18px 18px 18px;
-  }
-
-  .intro .eyebrow {
-    margin-block-end: 13px;
-  }
-
-  h1 {
-    max-width: 330px;
-    margin-block-end: 13px;
-    font-size: clamp(38px, 10vw, 46px);
-    letter-spacing: -2px;
-  }
-
-  .intro-copy {
-    max-width: 310px;
-    margin-block-end: 0;
-    font-size: 14px;
-  }
-
-  .help-card {
+  .trust-list {
     display: none;
   }
 
-  .appointment-visual {
-    right: -48px;
-    bottom: -34px;
-    width: 170px;
-    opacity: 0.15;
+  .form-card {
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--app-space-3) var(--app-space-3) var(--app-space-5);
+  }
+
+  .booking-layout {
+    gap: var(--app-space-3);
+  }
+
+  .intro {
+    padding: var(--app-space-5) var(--app-space-4);
+    border-radius: var(--app-radius-lg);
+  }
+
+  .intro .eyebrow {
+    margin-bottom: var(--app-space-2);
+  }
+
+  .intro h1 {
+    margin-bottom: var(--app-space-2);
+    font-size: clamp(1.5rem, 7vw, 1.8rem);
+  }
+
+  .intro-copy {
+    font-size: 0.875rem;
   }
 
   .form-card {
-    padding: 23px 18px;
-    border-radius: 4px 18px 18px 18px;
+    padding: var(--app-space-4);
+    border-radius: var(--app-radius-lg);
   }
 
   .card-heading {
-    margin-block-end: 24px;
-    padding-block-end: 19px;
+    margin-bottom: var(--app-space-4);
   }
 
-  h2 {
-    font-size: 23px;
+  .card-subtitle {
+    flex-basis: 100%;
+    max-width: none;
+    text-align: left;
   }
 
   .field-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: var(--app-space-3);
   }
 
   .field-wide {
     grid-column: auto;
   }
 
-  .appointment-section {
-    margin-block-start: 24px;
-    padding-block-start: 21px;
+  .form-step + .form-step {
+    margin-top: var(--app-space-4);
+    padding-top: var(--app-space-4);
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+
+  .time-option span {
+    min-height: 46px;
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
   }
 
   .form-footer {
-    align-items: stretch;
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .required-note {
+    order: 2;
+    text-align: center;
   }
 
   .submit-button {
     width: 100%;
+    min-height: 52px;
+  }
+
+  .selection-summary div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    font-size: 0.8125rem;
   }
 
   .confirmation-details div {
-    grid-template-columns: 7rem 1fr;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    font-size: 0.8125rem;
   }
 
-  .page-footer {
-    align-items: flex-start;
+  .app-footer {
     flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    padding-block: 12px;
+    align-items: flex-start;
+    padding: var(--app-space-3) var(--app-space-3) var(--app-space-4);
   }
+}
+
+@media (max-width: 400px) {
+  .topbar-note {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ============================================================
+   14. Accesibilidad
+   ============================================================ */
+:focus-visible {
+  outline: var(--app-focus-width) solid var(--app-focus);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -764,6 +1197,8 @@ h2 {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -774,13 +1209,20 @@ h2 {
   .field textarea:focus-visible,
   .time-option input:focus-visible + span,
   .submit-button:focus-visible,
-  .text-button:focus-visible,
-  .brand-mark:focus-visible,
-  .secondary-button:focus-visible {
+  .secondary-button:focus-visible,
+  .brand:focus-visible,
+  .skip-link:focus-visible {
     outline: 2px solid Highlight;
   }
 
   .time-option input:checked + span {
     border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .step-number,
+  .confirmation-mark {
+    border: 1px solid CanvasText;
   }
 }
